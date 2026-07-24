@@ -9,7 +9,7 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 defaultTasks 'licenseFormat', 'build'
 
 // get ci to work
-version = '5.5+26.1.1-SNAPSHOT'
+version = '5.5+26.2-SNAPSHOT'
 
 subprojects {
     apply plugin: 'java'
@@ -18,7 +18,7 @@ subprojects {
     apply plugin: 'dev.yumi.gradle.licenser'
 
     group = 'club.tesseract'
-    version = '5.5+26.1.1-SNAPSHOT'
+    version = '5.5+26.2-SNAPSHOT'
 
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
