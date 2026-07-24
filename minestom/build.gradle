@@ -5,15 +5,13 @@ plugins {
 }
 
 // minestom requires java 21+
-//sourceCompatibility = 25
-//targetCompatibility = 25
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    var minestom = "net.minestom:minestom:2025.12.20c-1.21.11"
+    var minestom = "net.minestom:minestom:2026.07.22-26.2"
 
     api(project(":common")) {
         // exclude default config providers as they are inaccessible from the minestom module anyway
@@ -59,6 +57,9 @@ compileJava {
 java {
     withJavadocJar()
     withSourcesJar()
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25)) // Minestom has a minimum Java version of 25
+    }
 }
 
 publishing {
