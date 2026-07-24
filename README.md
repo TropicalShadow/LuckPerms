@@ -1,5 +1,33 @@
 ![](https://raw.githubusercontent.com/LuckPerms/branding/master/banner/banner.png "Banner")
-# LuckPerms
+
+# LuckPerms for Minestom
+```kts
+repositories {
+    maven("https://repo.hypera.dev/snapshots/")
+}
+
+dependencies {
+    implementation("dev.lu15:luckperms-minestom:5.4-SNAPSHOT")
+}
+```
+
+```java
+Path directory = Path.of("luckperms");
+LuckPerms luckPerms = LuckPermsMinestom.builder(directory)
+        .commandRegistry(CommandRegistry.minestom()) // enables registration of LuckPerms commands
+        .contextProvider(new DummyContextProvider()) // provide additional custom contexts
+        .configurationAdapter(plugin -> new MultiConfigurationAdapter(plugin, // define the configuration
+                new EnvironmentVariableConfigAdapter(plugin), // use MultiConfigurationAdapter to load from multiple sources, in order
+                new HoconConfigurationAdapter(plugin)
+        )).permissionSuggestions("test.permission", "test.other") // add permission suggestions for commands and the web editor
+        .dependencyManager(true) // automatically download and classload dependencies
+        .enable();
+```
+
+## Using a remote database or message queue?
+Dependency artifacts and their required versions can be found [here](common/build.gradle#L95-L101).
+
+## LuckPerms
 [![Build Status](https://ci.lucko.me/job/LuckPerms/badge/icon)](https://ci.lucko.me/job/LuckPerms/)
 [![javadoc](https://javadoc.io/badge2/net.luckperms/api/javadoc.svg)](https://javadoc.io/doc/net.luckperms/api)
 [![Maven Central](https://img.shields.io/maven-metadata/v/https/repo1.maven.org/maven2/net/luckperms/api/maven-metadata.xml.svg?label=maven%20central&colorB=brightgreen)](https://search.maven.org/artifact/net.luckperms/api)
@@ -24,7 +52,7 @@ For more information, see the wiki article on [Why LuckPerms?](https://luckperms
 LuckPerms uses Gradle to handle dependencies & building.
 
 #### Requirements
-* Java 21 JDK or newer
+* Java 25 JDK
 * Git
 
 #### Compiling from source

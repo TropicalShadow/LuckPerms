@@ -6,12 +6,18 @@ plugins {
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.api.tasks.testing.logging.TestLogEvent
 
+defaultTasks 'licenseFormat', 'build'
+
+// get ci to work
+version = '5.5-SNAPSHOT'
+
 subprojects {
     apply plugin: 'java'
     apply plugin: 'maven-publish'
+    apply plugin: 'signing'
     apply plugin: 'dev.yumi.gradle.licenser'
 
-    group = 'me.lucko.luckperms'
+    group = 'dev.lu15'
     version = '5.5-SNAPSHOT'
 
     tasks.withType(JavaCompile).configureEach {

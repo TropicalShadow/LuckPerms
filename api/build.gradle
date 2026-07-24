@@ -1,9 +1,9 @@
-group = 'net.luckperms'
-project.version = '5.5'
+// make api snapshots work for minestom publication
+//group = 'net.luckperms'
+//project.version = '5.5'
 
-tasks.withType(JavaCompile).configureEach {
-    options.release = 8
-}
+//sourceCompatibility = 1.8
+//targetCompatibility = 1.8
 
 jar {
     manifest {
@@ -108,3 +108,58 @@ if (project.hasProperty('sonatypeUsername') && project.hasProperty('sonatypePass
     }
 }
 */
+
+java {
+    withSourcesJar()
+}
+
+publishing {
+    repositories {
+        maven {
+            name = 'hyperaSnapshots'
+            url = 'https://repo.hypera.dev/snapshots/'
+            credentials(PasswordCredentials)
+        }
+    }
+
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = 'luckperms-api'
+
+            from components.java
+
+            pom {
+                name = 'LuckPerms API'
+                description = 'A permissions manager for Minecraft servers.'
+                url = 'https://luckperms.net'
+
+                licenses {
+                    license {
+                        name = 'MIT'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+
+                developers {
+                    developer {
+                        id = 'lucko'
+                        name = 'Luck'
+                        url = 'https://lucko.me'
+                        email = 'git@lucko.me'
+                    }
+                }
+
+                scm {
+                    connection = 'scm:git:https://github.com/LooFifteen/LuckPerms.git'
+                    developerConnection = 'scm:git:git@github.com:LooFifteen/LuckPerms.git'
+                    url = 'https://github.com/LooFifteen/LuckPerms'
+                }
+
+                issueManagement {
+                    system = 'GitHub'
+                    url = 'https://github.com/LooFifteen/LuckPerms/issues'
+                }
+            }
+        }
+    }
+}
