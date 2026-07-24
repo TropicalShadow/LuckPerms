@@ -51,7 +51,7 @@ public final class MinestomCommandListUpdater implements LuckPermsEventListener 
 
     private void sendUpdate(@NotNull UUID uniqueId) {
         LPMinestomBootstrap bootstrap = this.plugin.getBootstrap();
-        bootstrap.getScheduler().sync().execute(() -> bootstrap.getPlayer(uniqueId).ifPresent(Player::refreshCommands));
+        bootstrap.getScheduler().async().execute(() -> bootstrap.getPlayer(uniqueId).ifPresent(Player::refreshCommands));
     }
 
     private final class SendBuffer extends BufferedRequest<Void> {

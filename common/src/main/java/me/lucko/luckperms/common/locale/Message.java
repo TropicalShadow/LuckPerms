@@ -467,7 +467,7 @@ public interface Message {
             .append(translatable()
                     .key("luckperms.logs.verbose.rate-limit-exceeded")
                     .color(RED)
-                    .args(text("/lp verbose upload", GRAY)
+                    .arguments(text("/lp verbose upload", GRAY)
                             .clickEvent(ClickEvent.runCommand("/lp verbose upload"))
                     )
                     .append(FULL_STOP)
