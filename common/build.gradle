@@ -118,9 +118,9 @@ dependencies {
 
 publishing {
     repositories {
-        maven {
-            name = 'hyperaSnapshots'
-            url = 'https://repo.hypera.dev/snapshots/'
+        maven{
+            name = "tesseract"
+            url = 'https://repo.tesseract.club/releases'
             credentials(PasswordCredentials)
         }
     }
@@ -153,14 +153,14 @@ publishing {
                 }
 
                 scm {
-                    connection = 'scm:git:https://github.com/LooFifteen/LuckPerms.git'
-                    developerConnection = 'scm:git:git@github.com:LooFifteen/LuckPerms.git'
-                    url = 'https://github.com/LooFifteen/LuckPerms'
+                    connection = 'scm:git:https://github.com/TropicalShadow/LuckPerms.git'
+                    developerConnection = 'scm:git:git@github.com:TropicalShadow/LuckPerms.git'
+                    url = 'https://github.com/TropicalShadow/LuckPerms'
                 }
 
                 issueManagement {
                     system = 'GitHub'
-                    url = 'https://github.com/LooFifteen/LuckPerms/issues'
+                    url = 'https://github.com/TropicalShadow/LuckPerms/issues'
                 }
             }
         }
