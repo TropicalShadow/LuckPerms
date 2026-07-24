@@ -7,7 +7,7 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.lu15:luckperms-minestom:5.4-SNAPSHOT")
+    implementation("club.tesseract:luckperms-minestom:5.4-SNAPSHOT")
 }
 ```
 

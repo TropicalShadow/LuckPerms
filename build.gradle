@@ -17,7 +17,7 @@ subprojects {
     apply plugin: 'signing'
     apply plugin: 'dev.yumi.gradle.licenser'
 
-    group = 'dev.lu15'
+    group = 'club.tesseract'
     version = '5.5+26.1.1-SNAPSHOT'
 
     tasks.withType(JavaCompile).configureEach {
